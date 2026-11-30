@@ -162,6 +162,53 @@ footer{border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.hero-glow,.steam path{animation:none}.steam{display:none}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* Mobile menu */
+.burger{display:none;width:48px;height:48px;border:1.5px solid var(--line2);border-radius:50%;background:transparent;color:var(--cream);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger span{display:block;width:18px;height:1.5px;background:currentColor;transition:transform .35s ease,opacity .25s ease}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+header{position:relative;z-index:60}
+.mnav{position:fixed;inset:0;z-index:50;background:var(--night);display:flex;flex-direction:column;justify-content:center;padding:96px 28px 40px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav a.ml{font-family:var(--serif);font-size:40px;font-weight:700;color:var(--cream);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+.mnav.open a.ml{opacity:1;transform:none}
+.mnav.open a.ml:nth-of-type(2){transition-delay:.06s}.mnav.open a.ml:nth-of-type(3){transition-delay:.12s}
+.mnav .mfoot{margin-top:40px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;color:var(--muted)}
+.mnav .mfoot a:not(.btn){color:var(--cream)}
+body.locked{overflow:hidden}
+/* Booking dialog */
+.book{width:min(920px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:24px;background:var(--hall);color:var(--cream);overflow:auto}
+.book::backdrop{background:rgba(14,10,8,.75);backdrop-filter:blur(4px)}
+.book[open]{animation:bookIn .35s ease}
+@keyframes bookIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.book-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.book-img{background:url(korzh-menu-2.webp) center/cover;min-height:100%}
+.book-body{padding:40px;position:relative}
+.book h2{font-family:var(--serif);font-size:36px;margin:0 0 8px}
+.book .sub{color:var(--muted);margin:0 0 24px;line-height:1.5}
+.book form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.book label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--muted)}
+.book label.full{grid-column:1/-1}
+.book input,.book select{font:inherit;font-size:16px;color:var(--cream);background:var(--night);border:1.5px solid var(--line2);border-radius:14px;padding:14px 16px;min-height:52px;width:100%;color-scheme:dark}
+.book input:focus-visible,.book select:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+.book .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.book button[type=submit]{grid-column:1/-1;border:0;cursor:pointer;font-family:inherit}
+.book .note{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
+.book .err{grid-column:1/-1;margin:0;color:#F2A38A;font-size:15px}
+.book-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line2);background:transparent;color:var(--cream);font-size:22px;cursor:pointer;line-height:1}
+.book .done{text-align:left;padding:24px 0}
+.book .done h2{margin-bottom:12px}
+@media (max-width:760px){
+  .burger{display:inline-flex}
+  .head .btn-sm{display:none}
+  .book-in{grid-template-columns:1fr}.book-img{display:none}
+  .book-body{padding:32px 20px 24px}
+  .book form{grid-template-columns:1fr}
+  .book h2{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){.mnav,.mnav a.ml,.burger span{transition:none}.book[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -174,9 +221,48 @@ footer{border-top:1px solid var(--line)}
 <a href="#about" data-go="home">Про нас</a>
 <a href="#contacts" data-go="home">Контакти</a>
 </nav>
-<a class="btn btn-primary btn-sm" href="tel:+380320000000">Забронювати</a>
+<a class="btn btn-primary btn-sm" href="tel:+380320000000" data-book>Забронювати</a>
+<button class="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div>
 </header>
+<nav class="mnav" id="mnav" aria-label="Мобільне меню" hidden>
+<a class="ml" href="#menu" data-go="menu">Меню</a>
+<a class="ml" href="#about" data-go="home">Про нас</a>
+<a class="ml" href="#contacts" data-go="home">Контакти</a>
+<div class="mfoot">
+<a class="btn btn-primary btn-lg" href="tel:+380320000000" data-book>Забронювати столик</a>
+<a href="tel:+380320000000">+380 32 000 00 00</a>
+<span>Пн–Пт 7:30–20:00 · Сб–Нд 8:30–21:00</span>
+</div>
+</nav>
+<dialog class="book" id="book" aria-labelledby="book-h">
+<div class="book-in">
+<div class="book-img" aria-hidden="true"></div>
+<div class="book-body">
+<button class="book-x" type="button" aria-label="Закрити" data-close>×</button>
+<div class="book-form">
+<h2 id="book-h">Забронювати столик</h2>
+<p class="sub">Залиште контакти — ми передзвонимо й підтвердимо бронь.</p>
+<form id="book-f" novalidate>
+<label class="full">Ваше ім'я<input name="name" autocomplete="given-name" required maxlength="60"></label>
+<label class="full">Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+380 __ ___ __ __" maxlength="20"></label>
+<label>Дата<input name="date" type="date" required></label>
+<label>Час<select name="time" required></select></label>
+<label class="full">Скільки гостей<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option value="7+">7 і більше</option></select></label>
+<label class="hp" aria-hidden="true">Не заповнюйте<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="err" role="alert" hidden></p>
+<button class="btn btn-primary btn-lg" type="submit">Надіслати заявку</button>
+<p class="note">Або зателефонуйте: <a href="tel:+380320000000">+380 32 000 00 00</a></p>
+</form>
+</div>
+<div class="done" hidden>
+<h2>Дякуємо!</h2>
+<p class="sub" id="book-done-t"></p>
+<button class="btn btn-primary btn-lg" type="button" data-close>Добре</button>
+</div>
+</div>
+</div>
+</dialog>
 
 <main id="view-home">
 <section class="hero-v" id="top">
@@ -192,7 +278,7 @@ footer{border-top:1px solid var(--line)}
 <h1 class="serif">Тепле світло.<br>Свіжа випічка.</h1>
 <p class="lead">Кав'ярня-пекарня у Львові, де хліб і круасани виходять з печі просто на твоїх очах.</p>
 <div class="row">
-<a class="btn btn-primary btn-lg" href="tel:+380320000000">Забронювати столик</a>
+<a class="btn btn-primary btn-lg" href="tel:+380320000000" data-book>Забронювати столик</a>
 <a class="btn btn-outline btn-lg" href="#menu" data-go="menu">Дивитись меню</a>
 </div>
 </div>
@@ -262,7 +348,7 @@ footer{border-top:1px solid var(--line)}
 <div class="contact-list"><a href="tel:+380320000000">+380 32 000 00 00</a><a href="mailto:hello@korzh.example">hello@korzh.example</a></div>
 </div>
 <div class="row">
-<a class="btn btn-dark btn-lg" href="tel:+380320000000">Забронювати столик</a>
+<a class="btn btn-dark btn-lg" href="tel:+380320000000" data-book>Забронювати столик</a>
 <a class="btn btn-outline btn-lg" href="https://www.google.com/maps/search/?api=1&query=%D0%B2%D1%83%D0%BB.+%D0%9B%D0%B8%D0%BF%D0%BE%D0%B2%D0%B0%2C+14%2C+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2" target="_blank" rel="noopener noreferrer">Маршрут</a>
 </div>
 </div>
@@ -390,6 +476,72 @@ footer{border-top:1px solid var(--line)}
     if (isMenu) { navMenu.setAttribute('aria-current', 'page'); window.scrollTo(0, 0); }
     else navMenu.removeAttribute('aria-current');
   }
+
+  // Мобільне меню
+  var burger = document.querySelector('.burger'), mnav = document.getElementById('mnav');
+  function setMenu(open) {
+    burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+    document.body.classList.toggle('locked', open);
+    if (open) { mnav.hidden = false; requestAnimationFrame(function () { mnav.classList.add('open'); }); }
+    else { mnav.classList.remove('open'); setTimeout(function () { if (!mnav.classList.contains('open')) mnav.hidden = true; }, 350); }
+  }
+  burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
+  mnav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mnav.classList.contains('open')) { setMenu(false); burger.focus(); } });
+
+  // Бронювання
+  // Куди йдуть заявки: URL веб-застосунку Google Apps Script (див. інструкцію). Порожньо = демо-режим, заявка нікуди не надсилається.
+  var BOOKING_URL = '';
+  var dlg = document.getElementById('book'), form = document.getElementById('book-f'), err = form.querySelector('.err');
+  var dateIn = form.elements.date, timeIn = form.elements.time;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function fillTimes() {  // слоти кожні 30 хв у межах годин роботи; остання бронь за годину до закриття
+    var d = new Date(dateIn.value + 'T00:00'), we = d.getDay() === 0 || d.getDay() === 6;
+    var from = we ? 510 : 450, to = (we ? 1260 : 1200) - 60, cur = timeIn.value, isToday = dateIn.value === iso(new Date());
+    var nowM = new Date().getHours() * 60 + new Date().getMinutes() + 30;
+    timeIn.innerHTML = '';
+    for (var m = from; m <= to; m += 30) {
+      if (isToday && m < nowM) continue;
+      var t = Math.floor(m / 60) + ':' + pad(m % 60), o = new Option(t, t); timeIn.add(o);
+    }
+    if (!timeIn.options.length) timeIn.add(new Option('Сьогодні вже не вийде — оберіть іншу дату', ''));
+    if (cur) timeIn.value = cur;
+  }
+  function openBook() {
+    var t = new Date(), max = new Date(); max.setDate(t.getDate() + 60);
+    dateIn.min = iso(t); dateIn.max = iso(max); if (!dateIn.value) dateIn.value = iso(t);
+    fillTimes();
+    if (!timeIn.value && dateIn.value === iso(t)) { t.setDate(t.getDate() + 1); dateIn.value = iso(t); fillTimes(); }  // сьогодні вже пізно — пропонуємо завтра
+    err.hidden = true;
+    dlg.querySelector('.book-form').hidden = false; dlg.querySelector('.done').hidden = true;
+    if (mnav.classList.contains('open')) setMenu(false);
+    dlg.showModal(); form.elements.name.focus();
+  }
+  dateIn.addEventListener('change', fillTimes);
+  form.addEventListener('input', function () { err.hidden = true; });
+  if (typeof dlg.showModal === 'function') {
+    document.querySelectorAll('[data-book]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); openBook(); }); });
+  }  // без підтримки <dialog> кнопки просто дзвонять за tel:
+  dlg.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements, name = f.name.value.trim(), phone = f.phone.value.replace(/[^\d+]/g, '');
+    var msg = !name ? "Вкажіть, будь ласка, ім'я." : phone.replace('+', '').length < 9 ? 'Перевірте номер телефону.' : !f.time.value ? 'Оберіть дату й час.' : '';
+    if (msg) { err.textContent = msg; err.hidden = false; return; }
+    if (f.website.value) return;  // пастка для ботів
+    var btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Надсилаємо…';
+    var data = { name: name, phone: phone, date: f.date.value, time: f.time.value, guests: f.guests.value };
+    var send = BOOKING_URL ? fetch(BOOKING_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) }) : Promise.resolve();
+    send.then(function () {
+      var d = new Date(data.date + 'T00:00').toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
+      document.getElementById('book-done-t').textContent = name + ', чекаємо вас ' + d + ' о ' + data.time + '. Ми передзвонимо, щоб підтвердити бронь.';
+      dlg.querySelector('.book-form').hidden = true; dlg.querySelector('.done').hidden = false; form.reset();
+    }).catch(function () {
+      err.textContent = 'Не вдалося надіслати. Зателефонуйте нам: +380 32 000 00 00'; err.hidden = false;
+    }).then(function () { btn.disabled = false; btn.textContent = 'Надіслати заявку'; });
+  });
   function route() { show(location.hash === '#menu' ? 'menu' : 'home'); }
   window.addEventListener('hashchange', route);
   document.querySelectorAll('[data-go="home"]').forEach(function (a) {
